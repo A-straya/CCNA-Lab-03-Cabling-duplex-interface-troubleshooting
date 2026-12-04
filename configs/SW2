@@ -1,0 +1,22 @@
+enable
+configure terminal
+hostname SW2
+no ip domain-lookup
+!
+interface range FastEthernet0/1 - 24
+ speed auto
+ duplex auto
+ spanning-tree portfast
+ exit
+!
+interface GigabitEthernet0/1
+ description Uplink to SW1
+ speed auto
+ duplex auto
+ exit
+!
+line con 0
+ logging synchronous
+ exit
+!
+end
