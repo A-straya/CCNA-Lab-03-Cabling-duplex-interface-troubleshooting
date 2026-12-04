@@ -1,0 +1,29 @@
+enable
+configure terminal
+hostname SW1
+no ip domain-lookup
+!
+interface range FastEthernet0/2 - 24
+ speed auto
+ duplex auto
+ spanning-tree portfast
+ exit
+!
+interface FastEthernet0/1
+ description Connection to PC1 - Duplex Mismatch Fault
+ speed 100
+ duplex full
+ spanning-tree portfast
+ exit
+!
+interface GigabitEthernet0/1
+ description Uplink to SW2
+ speed auto
+ duplex auto
+ exit
+!
+line con 0
+ logging synchronous
+ exit
+!
+end
